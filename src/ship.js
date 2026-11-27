@@ -1,7 +1,13 @@
 export default class Ship {
   #hitsCount = 0;
+  #shipLength;
+
   constructor(length) {
-    this.length = length;
+    this.#shipLength = length;
+  }
+
+  get length() {
+    return this.#shipLength;
   }
 
   get hits() {
