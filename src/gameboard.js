@@ -1,3 +1,5 @@
+import Ship from "./ship";
+
 export default class Gameboard {
   #boardSize = 10;
   #board;
@@ -6,7 +8,7 @@ export default class Gameboard {
   }
 
   #createBoard() {
-    return new Array(this.#boardSize).fill(new Array(this.#boardSize));
+    return Array.from(Array(this.#boardSize), () => new Array(this.#boardSize));
   }
 
   get board() {
