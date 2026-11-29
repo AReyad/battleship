@@ -80,4 +80,37 @@ test("Adding a ship on the board with invalid name fails", () => {
 test("When cell is empty it's undefined", () => {
   const gameboard = new Gameboard;
   expect(gameboard.getCellValue([0,0])).toBeUndefined();
-})
+});
+
+test("When an empty cell is attacked it's a miss", () => {
+  const gameboard = new Gameboard;
+  gameboard.receiveAttack([0,0]);
+  expect(gameboard.getCellValue([0,0])).toBe("miss");
+});
+
+test("Attacking a board with a coord on an empty cell is a miss", () => {
+  const attackCoord = [5,5];
+  const gameboard = new Gameboard
+  gameboard.receiveAttack(attackCoord);
+  expect(gameboard.getCellValue([5,5])).toBe("miss");
+});
+
+test("Attacking a board with a coord on placed ship cell is a hit", () => {
+  const attackCoord = [5,5];
+  const gameboard = new Gameboard;
+  gameboard.addShip([5,4], [5,5], "destroyer");
+  gameboard.receiveAttack(attackCoord);
+  expect(gameboard.getCellValue([5,5])).toBe("hit");
+});
+
+test("Attacking a ship with same hits as its length sanks it", () => {
+  const attackCoord1 = [5,4];
+  const attackCoord2 = [5,5];
+  const gameboard = new Gameboard;
+  gameboard.addShip([5,4], [5,5], "destroyer");
+  gameboard.receiveAttack(attackCoord1);
+  gameboard.receiveAttack(attackCoord2);
+  expect(gameboard.getCellValue([5,4])).toBe("hit");
+  expect(gameboard.getCellValue([5,5])).toBe("hit");
+  expect(gameboard.sankShipsCount).toEqual(1);
+});

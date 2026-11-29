@@ -3,10 +3,14 @@ import Ship from "./ship";
 export default class Gameboard {
   #boardSize = 10;
   #board;
-  #unplacedShips;
+  #shipsList;
+  #placedShips = 0;
+  #sankShips = 0;
+  #maxShips = 5;
+
   constructor() {
     this.#board = this.#createBoard();
-    this.#unplacedShips = this.#createShips();
+    this.#shipsList = this.#createShips();
   };
 
   #createBoard() {
@@ -18,6 +22,7 @@ export default class Gameboard {
   };
 
   addShip(start, end, shipName) {
+    if(this.#placedShips == this.#maxShips) return false;
     const ship = this.#findShip(shipName);
     if(!ship || !this.#isValidShipPlacement(start, end, ship.length)) return false;
     const [startRow, startCol] = [start[0], start[1]];
@@ -25,6 +30,7 @@ export default class Gameboard {
       if(startRow == end[0]) this.#updateCell([startRow, startCol + i], shipName);
       if(startRow == end[1]) this.#updateCell([startRow + 1, startCol], shipName);
     }
+    this.#placedShips++;
     return "Placed successfully!";
   };
 
@@ -73,7 +79,7 @@ export default class Gameboard {
   };
 
   #findShip(name) {
-    return this.#unplacedShips[name];
+    return this.#shipsList[name];
   };
 
   #updateCell(coord, value) {
@@ -81,6 +87,27 @@ export default class Gameboard {
   };
 
   getCellValue(coord) {
-    return this.#board[coord[0]][coord[1]]
-  }
+    return this.#board[coord[0]][coord[1]];
+  };
+
+  receiveAttack(coord) {
+    if(!this.#isValidCoord(coord)) return false;
+    if(this.getCellValue(coord) == "miss" || this.getCellValue(coord) == "hit") return false;
+    if(this.#isEmptyCell(coord)) return this.#updateCell(coord, "miss");
+    if(this.#IsShipCell(coord)) {
+      const ship = this.#findShip(this.getCellValue(coord));
+      ship.hit();
+      this.#updateCell(coord, "hit");
+      if(ship.isSunk()) this.#sankShips++;
+    };
+    return "Attack received";
+  };
+
+  get sankShipsCount() {
+    return this.#sankShips;
+  };
+
+  #IsShipCell(coord) {
+    return Object.keys(this.#shipsList).includes(this.getCellValue(coord));
+  };
 }
