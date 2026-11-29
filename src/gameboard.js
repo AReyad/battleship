@@ -4,7 +4,6 @@ export default class Gameboard {
   #boardSize = 10;
   #board;
   #unplacedShips;
-
   constructor() {
     this.#board = this.#createBoard();
     this.#unplacedShips = this.#createShips();
@@ -78,6 +77,10 @@ export default class Gameboard {
   };
 
   #updateCell(coord, value) {
-    this.#board[coord[0]][coord[1]] = value
+    this.#board[coord[0]][coord[1]] = value;
+  };
+
+  getCellValue(coord) {
+    return this.#board[coord[0]][coord[1]]
   }
 }

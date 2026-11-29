@@ -21,9 +21,9 @@ test("Add ship on the board with two valid coords (start, end) places ship", () 
   const shipName = "submarine";
   const result = gameboard.addShip(startCoord, endCoord, shipName);
   expect(result).toBe("Placed successfully!");
-  expect(gameboard.board[0][1]).toBe(shipName);
-  expect(gameboard.board[0][2]).toBe(shipName);
-  expect(gameboard.board[0][3]).toBe(shipName);
+  expect(gameboard.getCellValue([0,1])).toBe(shipName);
+  expect(gameboard.getCellValue([0,2])).toBe(shipName);
+  expect(gameboard.getCellValue([0,3])).toBe(shipName);
 });
 
 test("Adding a ship on the board with two invalid coords fails (Coords less than shiplength)", () => {
@@ -33,9 +33,9 @@ test("Adding a ship on the board with two invalid coords fails (Coords less than
   const shipName = "submarine";
   const result = gameboard.addShip(startCoord, endCoord, shipName);
   expect(result).toBeFalsy();
-  expect(gameboard.board[0][1]).toBeUndefined();
-  expect(gameboard.board[0][2]).toBeUndefined();
-  expect(gameboard.board[0][3]).toBeUndefined();
+  expect(gameboard.getCellValue([0,1])).toBeUndefined();
+  expect(gameboard.getCellValue([0,2])).toBeUndefined();
+  expect(gameboard.getCellValue([0,3])).toBeUndefined();
 });
 
 test("Adding a ship on the board with two invalid coords fails (Coords more than shiplength)", () => {
@@ -45,10 +45,10 @@ test("Adding a ship on the board with two invalid coords fails (Coords more than
   const shipName = "submarine";
   const result = gameboard.addShip(startCoord, endCoord, shipName);
   expect(result).toBeFalsy();
-  expect(gameboard.board[0][1]).toBeUndefined();
-  expect(gameboard.board[0][2]).toBeUndefined();
-  expect(gameboard.board[0][3]).toBeUndefined();
-  expect(gameboard.board[0][4]).toBeUndefined();
+  expect(gameboard.getCellValue([0,1])).toBeUndefined();
+  expect(gameboard.getCellValue([0,2])).toBeUndefined();
+  expect(gameboard.getCellValue([0,3])).toBeUndefined();
+  expect(gameboard.getCellValue([0,4])).toBeUndefined();
 });
 
 test("Adding a ship on the board with two invalid coords fails (Coords out of board's bounds)", () => {
@@ -58,10 +58,10 @@ test("Adding a ship on the board with two invalid coords fails (Coords out of bo
   const shipName = "battleship";
   const result = gameboard.addShip(startCoord, endCoord, shipName);
   expect(result).toBeFalsy();
-  expect(gameboard.board[0][7]).toBeUndefined();
-  expect(gameboard.board[0][8]).toBeUndefined();
-  expect(gameboard.board[0][9]).toBeUndefined();
-  expect(gameboard.board[0][10]).toBeUndefined();
+  expect(gameboard.getCellValue([0,7])).toBeUndefined();
+  expect(gameboard.getCellValue([0,8])).toBeUndefined();
+  expect(gameboard.getCellValue([0,9])).toBeUndefined();
+  expect(gameboard.getCellValue([0,1])).toBeUndefined();
 });
 
 test("Adding a ship on the board with invalid name fails", () => {
@@ -71,8 +71,13 @@ test("Adding a ship on the board with invalid name fails", () => {
   const shipName = "titanic";
   const result = gameboard.addShip(startCoord, endCoord, shipName);
   expect(result).toBeFalsy();
-  expect(gameboard.board[0][7]).toBeUndefined();
-  expect(gameboard.board[0][8]).toBeUndefined();
-  expect(gameboard.board[0][9]).toBeUndefined();
-  expect(gameboard.board[0][10]).toBeUndefined();
+  expect(gameboard.getCellValue([0,7])).toBeUndefined();
+  expect(gameboard.getCellValue([0,8])).toBeUndefined();
+  expect(gameboard.getCellValue([0,9])).toBeUndefined();
+  expect(gameboard.getCellValue([0,1])).toBeUndefined();
 });
+
+test("When cell is empty it's undefined", () => {
+  const gameboard = new Gameboard;
+  expect(gameboard.getCellValue([0,0])).toBeUndefined();
+})
