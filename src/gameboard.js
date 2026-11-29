@@ -23,8 +23,8 @@ export default class Gameboard {
     if(!ship || !this.#isValidShipPlacement(start, end, ship.length)) return false;
     const [startRow, startCol] = [start[0], start[1]];
     for(let i = 0; i < ship.length; i++) {
-      if(startRow == end[0]) this.#board[startRow][startCol + i] = shipName;
-      if(startCol == end[1]) this.#board[startRow + 1][startCol] = shipName;
+      if(startRow == end[0]) this.#updateCell([startRow, startCol + i], shipName);
+      if(startRow == end[1]) this.#updateCell([startRow + 1, startCol], shipName);
     }
     return "Placed successfully!";
   };
@@ -76,4 +76,8 @@ export default class Gameboard {
   #findShip(name) {
     return this.#unplacedShips[name];
   };
+
+  #updateCell(coord, value) {
+    this.#board[coord[0]][coord[1]] = value
+  }
 }
