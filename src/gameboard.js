@@ -28,7 +28,7 @@ export default class Gameboard {
     const [startRow, startCol] = [start[0], start[1]];
     for(let i = 0; i < ship.length; i++) {
       if(startRow == end[0]) this.#updateCell([startRow, startCol + i], shipName);
-      if(startRow == end[1]) this.#updateCell([startRow + 1, startCol], shipName);
+      if(startCol == end[1]) this.#updateCell([startRow + i, startCol], shipName);
     }
     this.#placedShips++;
     return "Placed successfully!";
