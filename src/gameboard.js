@@ -1,4 +1,4 @@
-import Ship from "./ship";
+import Ship from "./ship.js";
 
 export default class Gameboard {
   #boardSize = 10;
@@ -19,6 +19,10 @@ export default class Gameboard {
 
   get board() {
     return this.#board.slice(0);
+  };
+
+  get size() {
+    return this.#boardSize;
   };
 
   addShip(start, end, shipName) {
