@@ -83,7 +83,7 @@ export default class Gameboard {
   };
 
   #updateCell(coord, value) {
-    this.#board[coord[0]][coord[1]] = value;
+    return this.#board[coord[0]][coord[1]] = value;
   };
 
   getCellValue(coord) {
