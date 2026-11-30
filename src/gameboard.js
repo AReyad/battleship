@@ -110,4 +110,37 @@ export default class Gameboard {
   #IsShipCell(coord) {
     return Object.keys(this.#shipsList).includes(this.getCellValue(coord));
   };
+
+  get placedShipsCount() {
+    return this.#placedShips;
+  };
+
+  #randomizeShipPlacement(shipName) {
+    const ship = this.#findShip(shipName);
+    const steps = ship.length - 1;
+    let startCoord, endCoord1, endCoord2;
+    while(true) {
+     startCoord = this.#generateRandomCoord(steps);
+     // end coord for a row ship
+     endCoord1 = [startCoord[0], startCoord[1] + steps];
+     // end coord for a column ship
+     endCoord2 = [startCoord[0] + steps, startCoord[1]];
+     if(this.addShip(startCoord, endCoord1, shipName)) return;
+     if(this.addShip(startCoord, endCoord2, shipName)) return;
+    };
+  };
+
+  randomizeShipsPlacement() {
+    for(const ship in this.#shipsList) {
+      this.#randomizeShipPlacement(ship);
+    };
+  };
+
+  #generateRandomCoord() {
+    let coord;
+    do {
+      coord = [Math.floor(Math.random() * (this.#boardSize - 1)), Math.floor(Math.random() * (this.#boardSize - 1))];
+    } while(!this.#isEmptyCell(coord));
+    return coord;
+  };
 }

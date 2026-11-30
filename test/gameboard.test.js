@@ -114,3 +114,11 @@ test("Attacking a ship with same hits as its length sanks it", () => {
   expect(gameboard.getCellValue([5,5])).toBe("hit");
   expect(gameboard.sankShipsCount).toEqual(1);
 });
+
+test("Randomize all ships placements", () => {
+  const gameboard = new Gameboard;
+  gameboard.randomizeShipsPlacement();
+
+  expect(gameboard.placedShipsCount).toEqual(5);
+});
+
