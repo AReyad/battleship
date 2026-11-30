@@ -122,3 +122,16 @@ test("Randomize all ships placements", () => {
   expect(gameboard.placedShipsCount).toEqual(5);
 });
 
+test("Randomizing ships resets board", () => {
+  const gameboard = new Gameboard;
+  const attackCoord1 = [5,4];
+  const attackCoord2 = [5,5];
+  gameboard.addShip([5,4], [5,5], "destroyer");
+  gameboard.receiveAttack(attackCoord1);
+  gameboard.receiveAttack(attackCoord2);
+  expect(gameboard.sankShipsCount).toEqual(1);
+  expect(gameboard.placedShipsCount).toEqual(1);
+  gameboard.randomizeShipsPlacement();
+  expect(gameboard.sankShipsCount).toEqual(0);
+  expect(gameboard.placedShipsCount).toEqual(5);
+});
