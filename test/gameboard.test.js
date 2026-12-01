@@ -21,9 +21,8 @@ test("Add a row ship on the board with two valid coords (start, end) places ship
   const shipName = "submarine";
   const result = gameboard.addShip(startCoord, endCoord, shipName);
   expect(result).toBe("Placed successfully!");
-  expect(gameboard.getCellValue([0,1])).toBe(shipName);
-  expect(gameboard.getCellValue([0,2])).toBe(shipName);
-  expect(gameboard.getCellValue([0,3])).toBe(shipName);
+  const shipCoords = [[0, 1], [0, 2], [0, 3]];
+  expect(gameboard.shipsCoords[shipName].coords).toEqual(shipCoords);
 });
 
 test("Add a column ship on the board with two valid coords (start, end) places ship", () => {
@@ -33,9 +32,8 @@ test("Add a column ship on the board with two valid coords (start, end) places s
   const shipName = "submarine";
   const result = gameboard.addShip(startCoord, endCoord, shipName);
   expect(result).toBe("Placed successfully!");
-  expect(gameboard.getCellValue([1,2])).toBe(shipName);
-  expect(gameboard.getCellValue([2,2])).toBe(shipName);
-  expect(gameboard.getCellValue([3,2])).toBe(shipName);
+  const shipCoords = [[1, 2], [2, 2], [3, 2]];
+  expect(gameboard.shipsCoords[shipName].coords).toEqual(shipCoords);
 });
 
 test("Adding a ship on the board with two invalid coords fails (Coords less than shiplength)", () => {

@@ -151,6 +151,14 @@ export default class Gameboard {
     this.#board = this.#createBoard();
   }
 
+  get shipsCoords() {
+    const result = {};
+    for(const ship in this.#shipsList) {
+      result[ship] = { coords: [...this.#shipsList[ship].coords]};
+    }
+    return result
+  }
+
   #currentCoord(startCoord, endCoord, stepCount) {
     const [startRow, startCol] = [startCoord[0], startCoord[1]];
     const endRow = endCoord[0];
