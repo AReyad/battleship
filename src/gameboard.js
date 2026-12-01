@@ -149,7 +149,12 @@ export default class Gameboard {
     this.#sankShips = 0;
     this.#placedShips = 0;
     this.#board = this.#createBoard();
-  }
+    for(const shipObj in this.#shipsList) {
+      const ship = this.#shipsList[shipObj];
+      ship.ship.resetHits();
+      ship.coords = [];
+    };
+  };
 
   get shipsCoords() {
     const result = {};
