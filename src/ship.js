@@ -24,4 +24,8 @@ export default class Ship {
 
     false;
   }
+
+  resetHits() {
+    this.#hitsCount = 0;
+  }
 }
