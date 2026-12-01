@@ -27,10 +27,12 @@ export default class Gameboard {
 
   addShip(start, end, shipName) {
     if(this.#placedShips == this.#maxShips) return false;
-    const ship = this.#findShip(shipName);
-    if(!ship || !this.#isValidShipPlacement(start, end, ship.length)) return false;
-    for(let i = 0; i < ship.length; i++) {
-      this.#updateCell(this.#currentCoord(start, end, i), shipName);
+    const shipObj = this.#findShip(shipName);
+    if(!shipObj || !this.#isValidShipPlacement(start, end, shipObj.ship.length)) return false;
+    for(let i = 0; i < shipObj.ship.length; i++) {
+      const coord = this.#currentCoord(start, end, i);
+      shipObj.coords.push(coord);
+      this.#updateCell(coord, shipName);
     }
     this.#placedShips++;
     return "Placed successfully!";
@@ -68,11 +70,11 @@ export default class Gameboard {
 
   #createShips() {
     return {
-      destroyer: new Ship(2),
-      submarine: new Ship(3),
-      crusier: new Ship(3),
-      battleship: new Ship(4),
-      carrier: new Ship(5)
+      destroyer: { ship: new Ship(2), coords: [] },
+      submarine: { ship: new Ship(3), coords: [] },
+      crusier: { ship: new Ship(3), coords: [] },
+      battleship: { ship: new Ship(4), coords: [] },
+      carrier: { ship: new Ship(5), coords: [] }
     };
   };
 
@@ -93,7 +95,7 @@ export default class Gameboard {
     if(this.getCellValue(coord) == "miss" || this.getCellValue(coord) == "hit") return false;
     if(this.#isEmptyCell(coord)) return this.#updateCell(coord, "miss");
     if(this.#IsShipCell(coord)) {
-      const ship = this.#findShip(this.getCellValue(coord));
+      const ship = this.#findShip(this.getCellValue(coord)).ship;
       ship.hit();
       this.#updateCell(coord, "hit");
       if(ship.isSunk()) this.#sankShips++;
@@ -114,7 +116,7 @@ export default class Gameboard {
   };
 
   #randomizeShipPlacement(shipName) {
-    const ship = this.#findShip(shipName);
+    const ship = this.#findShip(shipName).ship;
     const steps = ship.length - 1;
     let startCoord, endCoord1, endCoord2;
     while(true) {
