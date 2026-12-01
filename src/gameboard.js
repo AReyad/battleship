@@ -29,10 +29,8 @@ export default class Gameboard {
     if(this.#placedShips == this.#maxShips) return false;
     const ship = this.#findShip(shipName);
     if(!ship || !this.#isValidShipPlacement(start, end, ship.length)) return false;
-    const [startRow, startCol] = [start[0], start[1]];
     for(let i = 0; i < ship.length; i++) {
-      if(startRow == end[0]) this.#updateCell([startRow, startCol + i], shipName);
-      if(startCol == end[1]) this.#updateCell([startRow + i, startCol], shipName);
+      this.#updateCell(this.#currentCoord(start, end, i), shipName);
     }
     this.#placedShips++;
     return "Placed successfully!";
@@ -40,13 +38,9 @@ export default class Gameboard {
 
   #isValidShipPlacement(startCoord, endCoord, shipLength) {
     if(!this.#areValidCoords(startCoord, endCoord, shipLength)) return false;
-    const [startRow, startCol] = [startCoord[0], startCoord[1]];
-    const endRow = endCoord[0];
-    const isRowShip = startRow == endRow ? true : false;
     // Checks if each coord is empty to place a ship
     for(let i = 0; i < shipLength; i++) {
-      if(isRowShip && !this.#isEmptyCell([startRow, startCol + i])) return false;
-      if(!isRowShip && !this.#isEmptyCell([startRow + i, startCol])) return false;
+      if(!this.#isEmptyCell(this.#currentCoord(startCoord, endCoord, i))) return false;
     }
     return true;
   };
@@ -153,5 +147,12 @@ export default class Gameboard {
     this.#sankShips = 0;
     this.#placedShips = 0;
     this.#board = this.#createBoard();
+  }
+
+  #currentCoord(startCoord, endCoord, stepCount) {
+    const [startRow, startCol] = [startCoord[0], startCoord[1]];
+    const endRow = endCoord[0];
+    if(startRow == endRow) return [startRow, startCol + stepCount];
+    return [startRow + stepCount, startCol];
   }
 }
