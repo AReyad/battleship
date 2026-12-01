@@ -27,7 +27,7 @@ export default class Gameboard {
 
   addShip(start, end, shipName) {
     if(this.#placedShips == this.#maxShips) return false;
-    const shipObj = this.#findShip(shipName);
+    const shipObj = this.#findShipObj(shipName);
     if(!shipObj || !this.#isValidShipPlacement(start, end, shipObj.ship.length)) return false;
     for(let i = 0; i < shipObj.ship.length; i++) {
       const coord = this.#currentCoord(start, end, i);
@@ -78,7 +78,7 @@ export default class Gameboard {
     };
   };
 
-  #findShip(name) {
+  #findShipObj(name) {
     return this.#shipsList[name];
   };
 
@@ -95,7 +95,7 @@ export default class Gameboard {
     if(this.getCellValue(coord) == "miss" || this.getCellValue(coord) == "hit") return false;
     if(this.#isEmptyCell(coord)) return this.#updateCell(coord, "miss");
     if(this.#IsShipCell(coord)) {
-      const ship = this.#findShip(this.getCellValue(coord)).ship;
+      const ship = this.#findShipObj(this.getCellValue(coord)).ship;
       ship.hit();
       this.#updateCell(coord, "hit");
       if(ship.isSunk()) this.#sankShips++;
@@ -116,7 +116,7 @@ export default class Gameboard {
   };
 
   #randomizeShipPlacement(shipName) {
-    const ship = this.#findShip(shipName).ship;
+    const ship = this.#findShipObj(shipName).ship;
     const steps = ship.length - 1;
     let startCoord, endCoord1, endCoord2;
     while(true) {
