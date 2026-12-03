@@ -170,4 +170,8 @@ export default class Gameboard {
     if(startRow == endRow) return [startRow, startCol + stepCount];
     return [startRow + stepCount, startCol];
   }
+
+  allShipsSank() {
+    return this.sankShipsCount == this.#maxShips;
+  }
 }
