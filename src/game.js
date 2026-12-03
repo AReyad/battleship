@@ -21,6 +21,7 @@ export default (function() {
   const restart = () => {
     computerPlayer.board.resetBoard();
     humanPlayer.board.resetBoard();
+    computerPlayer.resetAttackedCoords();
   }
 
   const attackEnemyBoard = (coord) => {

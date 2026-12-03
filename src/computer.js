@@ -15,4 +15,8 @@ export default class Computer extends Player {
   #attackedAlready(coord) {
     return this.#attackedCoords.some((attackedCoord) => attackedCoord.every((value, index) => coord[index] == value));
   }
+
+  resetAttackedCoords() {
+    this.#attackedCoords = [];
+  }
 }
