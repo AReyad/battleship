@@ -131,7 +131,7 @@ export default class Gameboard {
   };
 
   randomizeShipsPlacement() {
-    this.#resetBoard();
+    this.resetBoard();
     for(const ship in this.#shipsList) {
       this.#randomizeShipPlacement(ship);
     };
@@ -145,7 +145,7 @@ export default class Gameboard {
     return coord;
   };
 
-  #resetBoard() {
+  resetBoard() {
     this.#sankShips = 0;
     this.#placedShips = 0;
     this.#board = this.#createBoard();
